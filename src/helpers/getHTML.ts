@@ -22,7 +22,10 @@ export default async function getHTML(
   const response = await fetch(url, { headers, redirect: "follow" });
 
   if (!response.ok) {
-    response.status > 399 ? errorinCuy(response.status) : errorinCuy(404);
+  errorinCuy(
+    response.status,
+    `URL: ${response.url} | Status: ${response.statusText}`,
+  );
   }
 
   const html = await response.text();
